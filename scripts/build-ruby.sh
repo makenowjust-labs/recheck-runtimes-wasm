@@ -19,11 +19,13 @@ mkdir -p build/ruby/source build/ruby/build dist
 tar -xf "downloads/${RUBY_URL##*/}" -C build/ruby/source --strip-components=1
 
 cd build/ruby/build
+# Without `--build`, configure makes `dump_ast`, which the build runs, for the host.
 ../source/configure LDFLAGS="-Xlinker -zstack-size=16777216" \
+  --build x86_64-pc-linux-gnu \
   --host wasm32-unknown-wasi \
   --with-destdir="$root/build/ruby/install" \
   --with-static-linked-ext \
-  --with-ext=ripper,monitor \
+  --with-ext=ripper,strscan \
   --disable-install-doc \
   --with-baseruby="$(command -v ruby)"
 make -j"$(nproc)" install

@@ -149,6 +149,17 @@ test("ruby.wasm stops during an exponential matching", () => {
   assertStopped(runRuby(String.raw`'^(a|a)*\1$'`, exponentialString, timeout));
 });
 
+test("ruby.wasm has strscan", () => {
+  const program = `require "strscan"
+scanner = StringScanner.new("aab", fixed_anchor: true)
+puts scanner.skip(/\\Aa*/), scanner.skip(/\\Ab/).inspect
+`;
+  const result = run(ruby, ["ruby", "--disable-gems", "-"], program);
+  assert.equal(result.exitCode, 0, result.stderr.join("\n"));
+  assert.deepEqual(result.stdout, ["2", "nil"]);
+  assert.deepEqual(result.stderr, []);
+});
+
 const python = loadRuntime("python.wasm");
 
 const runPython = (program, stopAfter) => run(python, ["python3", "-I", "-"], program, stopAfter);
