@@ -9,7 +9,7 @@ Both builds are commands of WASI preview 1.
 
 A [release](https://github.com/makenowjust-labs/recheck-runtimes-wasm/releases) has the following files:
 
-- `ruby.wasm`: Ruby, to run as `ruby --disable-gems -`. It needs no files.
+- `ruby.wasm`: Ruby with `strscan` as a built-in extension, to run as `ruby --disable-gems -`. It needs no files.
 - `python.wasm`: CPython with the [`regex`](https://github.com/mrabarnett/mrab-regex) package as a built-in module, to run as `python3 -I -`. It contains the part of the standard library that the programs of recheck need.
 - `SHA256SUMS`: the checksums of the two files above.
 - `versions.json`: the versions of Ruby, CPython, `regex`, the WASI SDK and Binaryen of the build.
@@ -39,7 +39,7 @@ $ scripts/append-file-sections.py input.wasm output.wasm /lib/python315.zip=pyth
 ## Build
 
 The build runs on Linux x86_64.
-It needs a C compiler, `make`, `curl`, `patch`, Python 3.11 or later, and Ruby of the version in `versions.env` as the baseruby.
+It needs a C compiler, `make`, `curl`, `patch`, `git`, Python 3.11 or later, and Ruby of the version in `versions.env` as the baseruby.
 
 ```console
 $ make
